@@ -1,0 +1,10 @@
+{
+  "$schema": "../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "feature": {
+      "description": "Scaffolds a feature-first Angular feature folder (page, service, facade, models, resolvers, routes).",
+      "factory": "./feature/index#feature",
+      "schema": "./feature/schema.json"
+    }
+  }
+}

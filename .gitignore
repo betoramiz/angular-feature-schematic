@@ -1,7 +1,38 @@
-# Created by https://www.toptal.com/developers/gitignore/api/webstorm,jetbrains+all
-# Edit at https://www.toptal.com/developers/gitignore?templates=webstorm,jetbrains+all
-
+# Created by https://www.toptal.com/developers/gitignore/api/angular,webstorm,jetbrains+all
+# Edit at https://www.toptal.com/developers/gitignore?templates=angular,webstorm,jetbrains+all
 CLAUDE.md
+
+### Angular ###
+## Angular ##
+# compiled output
+dist/
+tmp/
+app/**/*.js
+app/**/*.js.map
+
+# dependencies
+node_modules/
+bower_components/
+
+# IDEs and editors
+.idea/
+
+# misc
+.sass-cache/
+connect.lock/
+coverage/
+libpeerconnection.log/
+npm-debug.log
+testem.log
+typings/
+.angular/
+
+# e2e
+e2e/*.js
+e2e/*.map
+
+# System Files
+.DS_Store/
 
 ### JetBrains+all ###
 # Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio, WebStorm and Rider
@@ -174,4 +205,4 @@ fabric.properties
 # https://plugins.jetbrains.com/plugin/8053-azure-toolkit-for-intellij
 .idea/**/azureSettings.xml
 
-# End of https://www.toptal.com/developers/gitignore/api/webstorm,jetbrains+all
+# End of https://www.toptal.com/developers/gitignore/api/angular,webstorm,jetbrains+all

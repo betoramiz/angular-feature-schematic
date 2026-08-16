@@ -1,0 +1,11 @@
+import { Routes } from '@angular/router';
+import <%= classify(name) %> from './<%= dasherize(name) %>';
+
+const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () => <%= classify(name) %>,
+  },
+];
+
+export default routes;

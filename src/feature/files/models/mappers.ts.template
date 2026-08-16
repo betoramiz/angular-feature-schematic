@@ -1,0 +1,6 @@
+import { <%= classify(name) %>Dto } from './<%= dasherize(name) %>-dtos';
+import { <%= classify(name) %>FormValue } from './<%= dasherize(name) %>-models';
+
+export function to<%= classify(name) %>FormValue(dto: <%= classify(name) %>Dto): <%= classify(name) %>FormValue {
+  return {};
+}

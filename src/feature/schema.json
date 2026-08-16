@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "FeatureSchematic",
+  "title": "Feature Schematic Options",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nombre de la feature (ej. 'projects' o 'admin/users').",
+      "$default": { "$source": "argv", "index": 0 }
+    },
+    "project": {
+      "type": "string",
+      "description": "Proyecto Angular destino.",
+      "$default": { "$source": "projectName" }
+    },
+    "path": {
+      "type": "string",
+      "description": "Path destino relativo al sourceRoot del proyecto. Por defecto: app/features."
+    }
+  },
+  "required": ["name"]
+}

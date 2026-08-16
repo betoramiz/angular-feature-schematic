@@ -1,0 +1,7 @@
+import { Injectable, inject } from '@angular/core';
+import { <%= classify(name) %>Service } from './<%= dasherize(name) %>-service';
+
+@Injectable()
+export class <%= classify(name) %>Facade {
+  protected readonly service = inject(<%= classify(name) %>Service);
+}
