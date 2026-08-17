@@ -77,7 +77,7 @@ describe('feature schematic', () => {
 
     const appRoutes = tree.readContent('src/app/app.routes.ts');
     expect(appRoutes).toContain("import ordersRoutes from './features/orders/routes';");
-    expect(appRoutes).toContain("path: 'orders', loadChildren: () => ordersRoutes");
+    expect(appRoutes).toMatch(/path:\s*'orders',\s*loadChildren:\s*\(\)\s*=>\s*ordersRoutes/);
   });
 
   it('soporta subcarpetas anidadas (admin/users)', async () => {

@@ -1,0 +1,33 @@
+<form [formGroup]="formGroup" #ngForm="ngForm" (ngSubmit)="onSave()" class="flex flex-col gap-4 p-6">
+<% fields.forEach((f) => { %>
+<% if (f.needsTodo) { %>
+  <!-- TODO: tipo '<%= f.tsType %>' no soportado automáticamente; ajusta el control manualmente. -->
+<% } %>
+<% if (f.controlType === 'checkbox') { %>
+  <mat-checkbox formControlName="<%= f.name %>"><%= classify(f.name) %></mat-checkbox>
+<% } else if (f.controlType === 'date') { %>
+  <mat-form-field class="w-full">
+    <mat-label><%= classify(f.name) %></mat-label>
+    <input matInput [matDatepicker]="<%= camelize(f.name) %>Picker" formControlName="<%= f.name %>">
+    <mat-datepicker #<%= camelize(f.name) %>Picker/>
+    <mat-datepicker-toggle [for]="<%= camelize(f.name) %>Picker" matSuffix/>
+    @if (formGroup.controls.<%= f.name %>.invalid && formGroup.controls.<%= f.name %>.touched) {
+      <mat-error>Este campo es obligatorio</mat-error>
+    }
+  </mat-form-field>
+<% } else { %>
+  <mat-form-field class="w-full">
+    <mat-label><%= classify(f.name) %></mat-label>
+    <input matInput formControlName="<%= f.name %>"<% if (f.controlType === 'number') { %> type="number"<% } %>>
+    @if (formGroup.controls.<%= f.name %>.invalid && formGroup.controls.<%= f.name %>.touched) {
+      <mat-error>Este campo es obligatorio</mat-error>
+    }
+  </mat-form-field>
+<% } %>
+<% }); %>
+
+  <div class="flex justify-end gap-2.5 mt-4">
+    <button matButton="text" type="button" (click)="cancel()">Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="formGroup.invalid">Guardar</button>
+  </div>
+</form>

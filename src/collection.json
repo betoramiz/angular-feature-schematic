@@ -5,6 +5,16 @@
       "description": "Scaffolds a feature-first Angular feature folder (page, service, facade, models, resolvers, routes).",
       "factory": "./feature/index#feature",
       "schema": "./feature/schema.json"
+    },
+    "form": {
+      "description": "Scaffolds a Material reactive form component from an existing TS interface, placed inside a feature's components/ folder.",
+      "factory": "./form/index#form",
+      "schema": "./form/schema.json"
+    },
+    "jsonenv": {
+      "description": "Scaffolds runtime JSON environment config (public/assets/environment*.json, EnvironmentConfig zod schema, EnvironmentService) and wires it into app.config.ts.",
+      "factory": "./jsonenv/index#jsonenv",
+      "schema": "./jsonenv/schema.json"
     }
   }
 }

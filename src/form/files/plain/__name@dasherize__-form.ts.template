@@ -1,0 +1,59 @@
+import { Component, inject, output, viewChild } from '@angular/core';
+import { FormGroupDirective, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { <%= interfaceName %> } from '<%= formValueImportPath %>';
+
+<% if (hasTodoField) { %>
+// TODO: revisa los campos marcados con TODO abajo; su tipo no se pudo inferir automáticamente.
+<% } %>
+@Component({
+  selector: '<%= dasherize(name) %>-form',
+  imports: [
+    ReactiveFormsModule,
+  ],
+  templateUrl: './<%= dasherize(name) %>-form.html',
+  styleUrl: './<%= dasherize(name) %>-form.css',
+})
+export class <%= classify(name) %>FormComponent {
+  private readonly fb = inject(NonNullableFormBuilder);
+
+  protected readonly formGroup = this.buildForm();
+  protected readonly ngForm = viewChild.required<FormGroupDirective>('ngForm');
+
+  readonly submitted = output<<%= interfaceName %>>();
+  readonly cancelled = output<void>();
+
+  protected onSave(): void {
+    if (this.formGroup.invalid) {
+      this.formGroup.markAllAsTouched();
+      return;
+    }
+    const data = this.formGroup.getRawValue();
+    this.formGroup.reset();
+    this.submitted.emit(data);
+    this.ngForm().resetForm();
+  }
+
+  protected cancel(): void {
+    this.formGroup.reset();
+    this.cancelled.emit();
+  }
+
+  private buildForm() {
+    return this.fb.group({
+<% fields.forEach((f) => { %>
+<% if (f.needsTodo) { %>
+      // TODO: tipo '<%= f.tsType %>' no soportado automáticamente; ajusta el control manualmente.
+<% } %>
+<% if (f.controlType === 'checkbox') { %>
+      <%= f.name %>: [false<%= f.required ? ', Validators.required' : '' %>],
+<% } else if (f.controlType === 'date') { %>
+      <%= f.name %>: [''<%= f.required ? ', Validators.required' : '' %>],
+<% } else if (f.controlType === 'number') { %>
+      <%= f.name %>: [0<%= f.required ? ', Validators.required' : '' %>],
+<% } else { %>
+      <%= f.name %>: [''<%= f.required ? ', Validators.required' : '' %>],
+<% } %>
+<% }); %>
+    });
+  }
+}

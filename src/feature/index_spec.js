@@ -102,7 +102,7 @@ function runner() {
         const tree = yield runner().runSchematic('feature', { name: 'orders', project: 'demo-app' }, baseTree());
         const appRoutes = tree.readContent('src/app/app.routes.ts');
         (0, vitest_1.expect)(appRoutes).toContain("import ordersRoutes from './features/orders/routes';");
-        (0, vitest_1.expect)(appRoutes).toContain("path: 'orders', loadChildren: () => ordersRoutes");
+        (0, vitest_1.expect)(appRoutes).toMatch(/path:\s*'orders',\s*loadChildren:\s*\(\)\s*=>\s*ordersRoutes/);
     }));
     (0, vitest_1.it)('soporta subcarpetas anidadas (admin/users)', () => __awaiter(void 0, void 0, void 0, function* () {
         const tree = yield runner().runSchematic('feature', { name: 'admin/users', project: 'demo-app' }, baseTree());

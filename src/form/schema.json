@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "FormSchematic",
+  "title": "Form Schematic Options",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nombre del formulario (ej. 'user' generará user-form.ts).",
+      "$default": { "$source": "argv", "index": 0 }
+    },
+    "schema": {
+      "type": "string",
+      "description": "Path (relativo a la raíz del workspace) al archivo .ts que define la interfaz del form value, ej. src/app/features/users/models/users-models.ts."
+    },
+    "into": {
+      "type": "string",
+      "description": "Path a la carpeta raíz de una feature existente, relativo al sourceRoot del proyecto, ej. app/features/users. El form se generará en <into>/components/<name>-form."
+    },
+    "project": {
+      "type": "string",
+      "description": "Proyecto Angular destino.",
+      "$default": { "$source": "projectName" }
+    },
+    "interfaceName": {
+      "type": "string",
+      "description": "Nombre de la interfaz a usar si el archivo schema tiene varias. Por defecto: <Classify(name)>FormValue, o la primera interfaz encontrada. En la línea de comandos usa --interface-name (kebab-case); --interfaceName (camelCase) es rechazado por Angular CLI con 'Unknown argument'."
+    },
+    "material": {
+      "type": "boolean",
+      "description": "Si es true, genera el formulario con Angular Material (mat-form-field, mat-checkbox, mat-datepicker, matButton). Por defecto genera HTML nativo sin dependencias de Material.",
+      "default": false
+    }
+  },
+  "required": ["name", "schema", "into"]
+}

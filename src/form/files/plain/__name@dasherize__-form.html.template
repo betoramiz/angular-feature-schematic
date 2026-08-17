@@ -1,0 +1,34 @@
+<form [formGroup]="formGroup" #ngForm="ngForm" (ngSubmit)="onSave()" class="flex flex-col gap-4 p-6">
+<% fields.forEach((f) => { %>
+<% if (f.needsTodo) { %>
+  <!-- TODO: tipo '<%= f.tsType %>' no soportado automáticamente; ajusta el control manualmente. -->
+<% } %>
+<% if (f.controlType === 'checkbox') { %>
+  <label class="flex items-center gap-2">
+    <input type="checkbox" formControlName="<%= f.name %>">
+    <%= classify(f.name) %>
+  </label>
+<% } else if (f.controlType === 'date') { %>
+  <label class="flex flex-col gap-1">
+    <span><%= classify(f.name) %></span>
+    <input type="date" formControlName="<%= f.name %>">
+    @if (formGroup.controls.<%= f.name %>.invalid && formGroup.controls.<%= f.name %>.touched) {
+      <span>Este campo es obligatorio</span>
+    }
+  </label>
+<% } else { %>
+  <label class="flex flex-col gap-1">
+    <span><%= classify(f.name) %></span>
+    <input formControlName="<%= f.name %>"<% if (f.controlType === 'number') { %> type="number"<% } %>>
+    @if (formGroup.controls.<%= f.name %>.invalid && formGroup.controls.<%= f.name %>.touched) {
+      <span>Este campo es obligatorio</span>
+    }
+  </label>
+<% } %>
+<% }); %>
+
+  <div class="flex justify-end gap-2.5 mt-4">
+    <button type="button" (click)="cancel()">Cancelar</button>
+    <button type="submit" [disabled]="formGroup.invalid">Guardar</button>
+  </div>
+</form>
